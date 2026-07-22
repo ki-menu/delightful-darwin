@@ -5,7 +5,7 @@ title LoL 챔피언 파편 자동 관리 서버
 echo ==================================================
 echo  LoL 챔피언 파편 자동 관리 서버를 시작합니다.
 echo  Conda 환경: lol-cleaner
-echo  접속 주소: http://localhost:8282
+echo  접속 주소: http://localhost:8000
 echo ==================================================
 echo.
 

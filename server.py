@@ -370,6 +370,6 @@ if __name__ == "__main__":
     print("--------------------------------------------------")
     print(" LoL 챔피언 파편 자동 정리기 로컬 서버 가동 중...")
     print(" 웹 브라우저에서 아래 주소로 접속해 주세요:")
-    print(" http://localhost:8282")
+    print(" http://localhost:8000")
     print("--------------------------------------------------")
-    app.run(host="127.0.0.1", port=8282, debug=True)
+    app.run(host="127.0.0.1", port=8000, debug=True)
