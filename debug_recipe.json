@@ -1,0 +1,79 @@
+[
+  {
+    "contextMenuText": "",
+    "crafterName": "disenchant",
+    "description": "",
+    "displayCategories": "CHAMPION",
+    "hasVisibleLootOdds": false,
+    "imagePath": "",
+    "introVideoPath": "",
+    "loopVideoPath": "",
+    "lootMilestoneIds": [],
+    "metadata": {
+      "bonusDescriptions": [],
+      "guaranteedDescriptions": [],
+      "tooltipsDisabled": false
+    },
+    "outputs": [
+      {
+        "lootName": "CURRENCY_champion",
+        "quantity": 960
+      }
+    ],
+    "outroVideoPath": "",
+    "recipeName": "CHAMPION_RENTAL_disenchant",
+    "requirementText": "",
+    "singleOpen": false,
+    "slots": [
+      {
+        "lootIds": [
+          "CHAMPION_RENTAL_10"
+        ],
+        "quantity": 1,
+        "slotNumber": 0,
+        "tags": ""
+      }
+    ],
+    "type": "DISENCHANT"
+  },
+  {
+    "contextMenuText": "",
+    "crafterName": "upgrade_large",
+    "description": "",
+    "displayCategories": "CHAMPION",
+    "hasVisibleLootOdds": false,
+    "imagePath": "",
+    "introVideoPath": "",
+    "loopVideoPath": "",
+    "lootMilestoneIds": [],
+    "metadata": {
+      "bonusDescriptions": [],
+      "guaranteedDescriptions": [],
+      "tooltipsDisabled": false
+    },
+    "outputs": [],
+    "outroVideoPath": "",
+    "recipeName": "CHAMPION_upgrade",
+    "requirementText": "",
+    "singleOpen": false,
+    "slots": [
+      {
+        "lootIds": [
+          "CHAMPION_RENTAL_10"
+        ],
+        "quantity": 1,
+        "slotNumber": 0,
+        "tags": ""
+      },
+      {
+        "lootIds": [
+          "CURRENCY_champion"
+        ],
+        "quantity": 1440,
+        "slotNumber": 1,
+        "tags": ""
+      }
+    ],
+    "type": "UPGRADE"
+  }
+]
