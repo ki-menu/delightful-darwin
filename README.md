@@ -3,6 +3,7 @@
 <div align="center">
 
 ![Python Version](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python&logoColor=white)
+![Conda](https://img.shields.io/badge/Conda-lol--cleaner-green?style=for-the-badge&logo=anaconda&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-3.1.3-green?style=for-the-badge&logo=flask&logoColor=white)
 ![League of Legends](https://img.shields.io/badge/League%20of%20Legends-LCU%20API-gold?style=for-the-badge&logo=leagueoflegends&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-orange?style=for-the-badge)
@@ -10,7 +11,7 @@
 **리그 오브 레전드 클라이언트와 연동하여 보유 중인 챔피언 파편을 한눈에 조회하고,  
 추출(파편 분해) 및 업그레이드(영구 획득)를 클릭 한 번으로 자동 처리해 주는 웹 애플리케이션입니다.**
 
-[기능 소개](#-주요-기능) • [빠른 시작](#-빠른-시작-quick-start) • [사용 방법](#-사용-방법) • [프로젝트 구조](#-프로젝트-구조)
+[기능 소개](#-주요-기능) • [빠른 시작](#-빠른-시작-quick-start) • [의존성 패키지](#-개발-환경--의존성-environment--dependencies) • [사용 방법](#-사용-방법) • [프로젝트 구조](#-프로젝트-구조)
 
 ---
 
@@ -37,13 +38,19 @@
 
 ### 1. 사전 요구 사항 (Prerequisites)
 - **Windows OS**
-- **Python 3.10 이상** (Conda 환경 권장: `lol-cleaner`)
+- **Anaconda** 또는 **Miniconda**
 - **리그 오브 레전드 클라이언트 실행 중** (로그인 상태)
 
-### 2. 설치 및 클론 (Installation)
+### 2. 설치 및 Conda 환경 생성 (Installation)
 ```bash
 git clone https://github.com/ki-menu/lol-champion-shard-manager.git
 cd lol-champion-shard-manager
+
+# environment.yml을 사용하여 lol-cleaner 환경 생성
+conda env create -f environment.yml
+
+# Conda 환경 활성화
+conda activate lol-cleaner
 ```
 
 ### 3. 서버 실행 (Run Server)
@@ -54,7 +61,6 @@ cd lol-champion-shard-manager
 
 #### 🔹 방법 B: 터미널 직접 실행
 ```bash
-# Conda 환경 활성화 후 실행
 conda activate lol-cleaner
 python server.py
 ```
@@ -62,6 +68,35 @@ python server.py
 ### 4. 웹 브라우저 접속
 서버 실행 후 브라우저를 열고 아래 주소로 접속합니다:
 👉 **[http://localhost:8000](http://localhost:8000)**
+
+<br>
+
+## 📦 개발 환경 & 의존성 (Environment & Dependencies)
+
+본 프로젝트는 `environment.yml`에 명시된 Conda 가상환경(`lol-cleaner`)을 기반으로 동작합니다.
+
+### 📜 `environment.yml` 내용
+```yaml
+name: lol-cleaner
+channels:
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - flask==3.1.3
+      - werkzeug==3.1.8
+      - jinja2==3.1.6
+      - click==8.4.2
+      - itsdangerous==2.2.0
+      - markupsafe==3.0.3
+      - blinker==1.9.0
+      - colorama==0.4.6
+```
+
+#### 주요 모듈 역할:
+- **`Flask`**: 로컬 웹 API 서버 및 프론트엔드 정적 파일 서빙
+- **`Werkzeug` / `Jinja2`**: Flask 웹 엔진 프레임워크 핵심 컴포넌트
 
 <br>
 
@@ -81,6 +116,7 @@ python server.py
 lol-champion-shard-manager/
 ├── index.html         # 프리미엄 웹 인터페이스 (HTML5 / Vanilla CSS / JS)
 ├── server.py          # Flask 백엔드 서버 & LCU REST API 연동 엔진
+├── environment.yml    # Conda 가상환경 패키지 설정 파일
 ├── run_server.bat     # Windows 자동 실행 배치 파일 (CMD 한글 문제 해결)
 ├── run_server.ps1     # PowerShell 전용 실행 스크립트
 ├── .gitignore         # Git 무시 파일 목록
